@@ -1,0 +1,12 @@
+{
+  "name": "sarim-skills",
+  "description": "Claude Code skills by Mohammad Sarim",
+  "owner": { "name": "Mohammad Sarim" },
+  "plugins": [
+    {
+      "name": "ship-clean",
+      "source": "./",
+      "description": "Stops demos, filler and private files from reaching GitHub or your live site, then helps you clean them out."
+    }
+  ]
+}
