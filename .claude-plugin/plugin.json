@@ -1,0 +1,10 @@
+{
+  "name": "ship-clean",
+  "version": "1.0.0",
+  "description": "Stops demos, filler and private files from reaching GitHub or your live site, then helps you clean them out.",
+  "author": { "name": "Mohammad Sarim", "url": "https://github.com/SARIM008" },
+  "homepage": "https://github.com/SARIM008/ship-clean",
+  "repository": "https://github.com/SARIM008/ship-clean",
+  "license": "MIT",
+  "keywords": ["skill", "hook", "git", "cleanup", "deploy"]
+}
