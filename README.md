@@ -2,7 +2,7 @@
 
 **Keeps demos, filler and private files out of your GitHub and your live site.** For [Claude Code](https://code.claude.com/docs).
 
-<img src="assets/ship-clean.gif" width="360" alt="Files moving into GitHub. ship-guard stops four leftovers, asks if the push is final, removes them, and only the real site ships.">
+![Files moving into GitHub. ship-guard stops four leftovers, asks if the push is final, removes them, and only the real code ships.](assets/ship-clean.gif)
 
 ## The problem
 
@@ -57,12 +57,15 @@ Removed files move to `_lab/` on your computer, so you can bring them back.
 
 ## What the guard stops
 
-- anything inside `_lab/`, `lab/` or `.impeccable/`, and `.DS_Store`
-- old versions, such as `hero-old.png`, `card-copy.css` or `hero-variant2.html`
-- `.env` files (`.env.example` is fine)
-- files that contain the word `FILLER` or lorem ipsum
+- **private files:** `.env` files (`.env.example` is fine), private keys, service account files
+- **keys inside code:** the known formats of AWS, GitHub, Google, Stripe, Razorpay, OpenAI and Anthropic keys
+- **private files you deleted, but that are still in commits you have not pushed**
+- **leftovers:** anything inside `_lab/`, `lab/` or `.impeccable/`, `.DS_Store`, local databases, and old versions such as `agent_old.py`, `card-copy.css` or `hero-variant2.html`
+- **filler:** a `FILLER` comment, a `<Filler>` component, or lorem ipsum
 
-It watches `git push`, `kamal deploy`, `wrangler deploy`, `vercel --prod` and `netlify deploy`.
+It watches `git push`, `gh repo create --push`, `npm run deploy`, and deploys with Kamal, Wrangler, Vercel (`--prod`), Netlify, Firebase, Railway and Fly.
+
+**A file is there on purpose?** List it in a `.shipignore` file in the project, one name or pattern per line. The guard will skip it.
 
 **Tip:** add these lines to your `CLAUDE.md`, so leftovers are easy to find later:
 
@@ -75,11 +78,13 @@ It watches `git push`, `kamal deploy`, `wrangler deploy`, `vercel --prod` and `n
 
 - It only sees pushes that Claude makes. A push you type in your own terminal is not checked.
 - The guard goes by names and marks. A demo called `page2.html` will pass it; asking for a final clean-up is what finds those.
+- It does not see pushes made another way, such as through a GitHub connector or inside a script file.
+- Key search knows common formats only. It is not a full secret scanner.
 - Removing a secret from the project does not remove it from Git history. Change that key.
 
 ## Privacy
 
-The hook reads Git data on your computer. It sends nothing anywhere and changes nothing. It is about 50 lines: [read it](hooks/ship-guard.py).
+The hook reads Git data on your computer. It sends nothing anywhere and changes nothing. It is about 100 lines of plain Python: [read it](hooks/ship-guard.py).
 
 ## Test
 
