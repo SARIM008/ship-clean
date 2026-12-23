@@ -6,7 +6,7 @@
     {
       "name": "ship-clean",
       "source": "./",
-      "description": "Stops demos, filler and private files from reaching GitHub or your live site, then helps you clean them out."
+      "description": "Stops leftovers, filler, private files and keys from reaching GitHub or your live site, then helps you clean them out."
     }
   ]
 }
