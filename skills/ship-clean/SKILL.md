@@ -39,6 +39,10 @@ First give one line per group: what it is, how many files, total size. Then ask:
 - **Filler:** I will send the real content / remove that section / keep for now.
   "Keep for now" means it is not final; say so.
 
+- **A private file or key:** remove it from every unpushed commit and change the key
+  (recommended) / it is public on purpose. Never print the value.
+- **There on purpose:** add that file to `.shipignore`, only after the user says so.
+
 At most four questions at a time. If a question is about how something looks or
 moves, open it for the user before asking.
 
